@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radu & Vitalina – Invitație la Nuntă</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f7f2ee, #fff);
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+h1 {
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+h2 {
+  color: #b08d57;
+}
+.countdown {
+  font-size: 22px;
+  margin: 20px 0;
+  font-weight: bold;
+}
+input, select, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+button {
+  background: #b08d57;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+iframe {
+  width: 100%;
+  border-radius: 12px;
+  border: none;
+  margin-top: 15px;
+}
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<h1>Radu & Vitalina</h1>
+<p>Ne căsătorim și vrem să împărtășim acest moment special cu voi 🤍</p>
+
+<h2>📅 15 iunie 2026</h2>
+<p>📍 Chateau Sobor, Moldova</p>
+
+<div class="countdown" id="countdown"></div>
+
+<hr>
+
+<h2>Confirmare participare (RSVP)</h2>
+
+<form action="https://formspree.io/f/XXXXXX" method="POST">
+  <input type="text" name="nume" placeholder="Numele complet" required>
+
+  <select name="participare">
+    <option value="Da">Voi participa</option>
+    <option value="Nu">Nu pot participa</option>
+  </select>
+
+  <input type="number" name="persoane" placeholder="Număr persoane">
+
+  <select name="meniu">
+    <option>Carne</option>
+    <option>Vegetarian</option>
+  </select>
+
+  <textarea name="mesaj" placeholder="Mesaj pentru miri"></textarea>
+
+  <button type="submit">Trimite RSVP</button>
+</form>
+
+<hr>
+
+<h2>📍 Locație</h2>
+<iframe 
+src="https://www.google.com/maps?q=Chateau+Sobor+Moldova&output=embed"
+height="250">
+</iframe>
+
+<div class="footer">
+Cu drag, Radu & Vitalina 💍
+</div>
+
+</div>
+</div>
+
+<script>
+// COUNTDOWN
+const weddingDate = new Date("June 15, 2026 15:00:00").getTime();
+
+const x = setInterval(function() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+  document.getElementById("countdown").innerHTML =
+    days + " zile " + hours + " ore " + minutes + " minute";
+
+  if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("countdown").innerHTML = "Astăzi este ziua nunții! 🎉";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
